@@ -2,6 +2,12 @@
 #include <string.h>
 #include <stdio.h>
 
+#ifdef __linux__
+int stricmp(char const *s1, char const *s2) {
+	return strcasecmp(s1, s2);
+}
+#endif
+
 void print_student(PSTUDENT student)
 {
 	if (student == NULL)

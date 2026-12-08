@@ -1,6 +1,7 @@
 #include "board.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 
 int check_range(int i, int size)
 {

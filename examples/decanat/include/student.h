@@ -3,6 +3,10 @@
 #pragma once
 #include <string.h>
 
+#ifdef __linux__
+int stricmp(char const *s1, char const *s2);
+#endif
+
 typedef struct Student
 {
 	char name[50];
