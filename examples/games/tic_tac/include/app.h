@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <time.h>
+#include "board.h"
 
 #define CHECK_RANGE(i, size) ((i) >= 0 && (i) < (size))
 
