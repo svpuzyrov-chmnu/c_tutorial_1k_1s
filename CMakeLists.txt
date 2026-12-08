@@ -22,5 +22,6 @@ if(MSVC)
  add_compile_definitions(_USE_MATH_DEFINES)
 endif()
 
+add_subdirectory("libs")
 add_subdirectory("examples")
 add_subdirectory("lab01")

@@ -88,7 +88,7 @@ int check_is_win(char board[SIZE][SIZE], int size, char sign)
     
     for (int i = 0; !is_win && i < sizeof(counter) / sizeof(counter[0]); ++i)
     {
-        is_win = (counter[i] == 3);
+        is_win = (counter[i] == size);
     }
     
     return is_win;
@@ -109,20 +109,23 @@ int check_no_win(char board[SIZE][SIZE], int size, char empty_char)
     return empty_cells == 0;
 }
 
-void auto_step(char board[SIZE][SIZE], int size, char empty_char, int* i, int* j)
+POSITION auto_step(char board[SIZE][SIZE], int size, char empty_char)
 {
+    POSITION p;
     do
     {
-        *i = rand() % size;
-        *j = rand() % size;
+        p.i = rand() % size;
+        p.j = rand() % size;
 
-        if (!is_cell_empty(board, *i, *j, empty_char))
+        if (!is_cell_empty(board, p.i, p.j, empty_char))
         {
             continue;
         }
 
         break;
     } while (1);
+
+    return p;
 }
 
 void loop_game(char board[SIZE][SIZE], int size, char signs[2], int user_sign, int comp_sign, char empty_char)
@@ -157,11 +160,11 @@ void loop_game(char board[SIZE][SIZE], int size, char signs[2], int user_sign, i
             break;
         }
 
-        auto_step(board, size, empty_char, &i, &j);
+        POSITION position = auto_step(board, size, empty_char);
 
         printf("My step:\n");
 
-        board[i][j] = signs[comp_sign];
+        board[position.i][position.j] = signs[comp_sign];
 
         if (check_is_win(board, size, signs[comp_sign]))
         {

@@ -1,1 +1,1 @@
-add_subdirectory("tic_tac")
+add_subdirectory("tic-tac-3x3")
